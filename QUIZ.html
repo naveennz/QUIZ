@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS Mega Quiz - 165 Questions</title>
+    <style>
+        :root {
+            --bg-body: #f4f7f9;
+            --bg-card: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --primary: #0984e3;
+            --success: #27ae60;
+            --error: #d63031;
+            --border: #dfe6e9;
+            --section-bg: #dfe6e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 80px; /* Space for sticky progress */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: white;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--primary);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header {
+            background: var(--section-bg);
+            padding: 15px 20px;
+            margin: 40px 0 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .quiz-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .question-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            background: #fff;
+        }
+
+        .option-label:hover:not(.disabled) {
+            border-color: var(--primary);
+            background-color: #f0f7ff;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        /* Result Styles */
+        .option-label.correct {
+            background-color: #e6ffed !important;
+            border-color: var(--success) !important;
+            color: #1b5e20;
+        }
+
+        .option-label.wrong {
+            background-color: #fff5f5 !important;
+            border-color: var(--error) !important;
+            color: #c62828;
+        }
+
+        .option-label.disabled {
+            pointer-events: none;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-area.correct {
+            display: block;
+            background: #e6ffed;
+            color: #1b5e20;
+            border: 1px solid var(--success);
+        }
+
+        .feedback-area.wrong {
+            display: block;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sticky Footer */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .progress-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .bar-outer {
+            flex-grow: 1;
+            height: 12px;
+            background: #eee;
+            border-radius: 6px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        #bar-inner {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .stats {
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .score-display {
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>DBMS Mega Study Guide</h1>
+        <p>165 Comprehensive Questions for Exam Preparation</p>
+    </div>
+</header>
+
+<div class="container" id="quiz-container">
+    <!-- Questions injected here by JS -->
+</div>
+
+<div class="progress-bar">
+    <div class="progress-container">
+        <div class="score-display">Score: <span id="score-val">0</span></div>
+        <div class="bar-outer">
+            <div id="bar-inner"></div>
+        </div>
+        <div class="stats">
+            <span id="answered-count">0</span> / 165
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // SECTION 1: Fundamentals
+        { section: "Section 1: Fundamentals", q: "What is a Database?", o: ["A collection of programs", "An integrated collection of logically related data", "A type of computer hardware", "A programming language"], a: 1 },
+        { q: "Which of the following is a DBMS?", o: ["MS Word", "MySQL", "Windows", "Adobe Photoshop"], a: 1 },
+        { q: "What is the main problem with file-based data processing?", o: ["Too fast", "Data redundancy and inconsistency", "Too secure", "Very cheap"], a: 1 },
+        { q: "Which SQL statement type is used to create a table?", o: ["DML", "DCL", "DDL", "DQL"], a: 2 },
+        { q: "INSERT, UPDATE, DELETE are examples of:", o: ["DDL statements", "DML statements", "DCL statements", "Database names"], a: 1 },
+        { q: "Which statement is used to give user access privileges?", o: ["GRANT", "GIVE", "ALLOW", "PERMIT"], a: 0 },
+        { q: "A row in a relational table is also called:", o: ["Attribute", "Field", "Tuple", "Domain"], a: 2 },
+        { q: "A column in a relational table is also called:", o: ["Tuple", "Attribute", "Record", "Relation"], a: 1 },
+        { q: "Which of the following is NOT a function of DBMS?", o: ["Defining database structure", "Manipulating data", "Printing documents", "Providing backup and recovery"], a: 2 },
+        { q: "The main advantage of DBMS over file systems is:", o: ["Slower processing", "More expensive", "Reduced data redundancy", "Increased complexity"], a: 2 },
+        { q: "What does SQL stand for?", o: ["Simple Query Language", "Structured Query Language", "Standard Question Language", "System Query Language"], a: 1 },
+        { q: "Which is NOT a valid SQL data type?", o: ["VARCHAR", "INT", "DATE", "WORD"], a: 3 },
+        { q: "DECIMAL(8,2) means:", o: ["8 digits before decimal, 2 after", "8 total digits, 2 after decimal", "8 characters, 2 numbers", "8 rows, 2 columns"], a: 1 },
+        { q: "Which data type is best for storing a person's name?", o: ["INT", "DATE", "VARCHAR", "DECIMAL"], a: 2 },
+        { q: "CHAR(5) and VARCHAR(5) differ in that:", o: ["CHAR is fixed length, VARCHAR is variable", "VARCHAR is fixed length, CHAR is variable", "They are exactly the same", "CHAR stores numbers, VARCHAR stores text"], a: 0 },
+        { q: "Which command is used to access/select a database?", o: ["OPEN DATABASE", "USE", "SELECT DATABASE", "ACCESS"], a: 1 },
+        { q: "To display all databases in MySQL, use:", o: ["LIST DATABASES;", "SHOW DATABASES;", "DISPLAY DATABASES;", "VIEW DATABASES;"], a: 1 },
+        { q: "Which command shows the structure of a table?", o: ["STRUCTURE table_name;", "SHOW table_name;", "DESCRIBE table_name;", "VIEW table_name;"], a: 2 },
+        { q: "To remove a database permanently, use:", o: ["DELETE DATABASE", "REMOVE DATABASE", "DROP DATABASE", "DESTROY DATABASE"], a: 2 },
+        { q: "What does a DBMS provide that file systems don't?", o: ["Data storage", "Concurrent access control", "File creation", "Text editing"], a: 1 },
+
+        // SECTION 2: Keys & Constraints
+        { section: "Section 2: Keys & Constraints", q: "A primary key must be:", o: ["NULL", "Duplicate", "Unique and NOT NULL", "A number only"], a: 2 },
+        { q: "How many primary keys can a table have?", o: ["Unlimited", "Only one", "At least two", "Zero"], a: 1 },
+        { q: "A foreign key:", o: ["Must be unique", "Cannot be NULL", "Links to a primary key in another table", "Is always a number"], a: 2 },
+        { q: "Can a foreign key have NULL values?", o: ["Never", "Yes, unless specified NOT NULL", "Only in MySQL", "Only if it's a number"], a: 1 },
+        { q: "A composite key is:", o: ["A key made of one column", "A key made of two or more columns", "A foreign key", "A key that can be NULL"], a: 1 },
+        { q: "Given: Employee (EmpID, Name, NIC, Email). If EmpID is the primary key, what are the alternate keys?", o: ["Name, Email", "NIC, Email", "Name, NIC", "Only NIC"], a: 1 },
+        { q: "Which constraint ensures primary key cannot be NULL?", o: ["Domain Constraint", "Key Constraint", "Entity Integrity Constraint", "Referential Integrity Constraint"], a: 2 },
+        { q: "Which constraint ensures foreign key references existing primary key?", o: ["Domain Constraint", "Key Constraint", "Entity Integrity Constraint", "Referential Integrity Constraint"], a: 3 },
+        { q: "Domain constraint specifies:", o: ["Number of tables", "Allowed values for an attribute", "Primary key", "Table name"], a: 1 },
+        { q: "In the notation Student(StudentID, Name, DeptID), the underline means:", o: ["Foreign key", "Primary key", "Alternate key", "Composite key"], a: 1 },
+        { q: "If Employee(EmpID, Name, DeptID) and Department(DeptID, DeptName), which is the foreign key?", o: ["EmpID", "Name", "DeptID in Employee table", "DeptName"], a: 2 },
+        { q: "A candidate key is:", o: ["The chosen primary key", "Any attribute that can uniquely identify rows", "Always a foreign key", "Must be a number"], a: 1 },
+        { q: "Super key is:", o: ["The main primary key", "Any combination of attributes that can uniquely identify rows", "Always two columns", "Same as foreign key"], a: 1 },
+        { q: "Which is a valid super key for Student(StudentID, Name, Email)?", o: ["Name", "{StudentID}", "{Email, Name}", "Both B and C"], a: 3 },
+        { q: "In OrderDetails(OrderNo, ItemNo, Quantity), the primary key is:", o: ["OrderNo", "ItemNo", "Quantity", "OrderNo + ItemNo"], a: 3 },
+        { q: "Which violation occurs if you try to insert an employee with DeptID='D5' when D5 doesn't exist in Department table?", o: ["Domain Constraint violation", "Key Constraint violation", "Entity Integrity violation", "Referential Integrity violation"], a: 3 },
+        { q: "Which violation occurs if you try to insert NULL into a primary key column?", o: ["Domain Constraint violation", "Key Constraint violation", "Entity Integrity violation", "Referential Integrity violation"], a: 2 },
+        { q: "Which is NOT a type of key?", o: ["Primary Key", "Foreign Key", "Master Key", "Composite Key"], a: 2 },
+        { q: "Age must be a positive integer is an example of:", o: ["Primary key", "Domain constraint", "Foreign key", "Referential integrity"], a: 1 },
+        { q: "How many foreign keys can a table have?", o: ["Only one", "Maximum two", "Zero or more", "Must have at least one"], a: 2 },
+        { q: "Can the same column be both primary key and foreign key?", o: ["Never possible", "Yes, in certain scenarios", "Only in MySQL", "Only if it's a number"], a: 1 },
+        { q: "If Student(RegNo, Name, NIC, DOB) has RegNo as PK, how many candidate keys are there?", o: ["1 (only RegNo)", "2 (RegNo and NIC)", "3 (RegNo, NIC, DOB)", "4 (all columns)"], a: 1 },
+        { q: "The notation FK in database schema means:", o: ["Fixed Key", "Foreign Key", "First Key", "Final Key"], a: 1 },
+        { q: "Which statement is TRUE about primary keys?", o: ["Can have duplicate values", "Can be NULL", "Must be unique and NOT NULL", "Is always a number"], a: 2 },
+        { q: "In schema diagram, how is primary key shown?", o: ["Bold", "Underlined", "Italic", "CAPITAL LETTERS"], a: 1 },
+
+        // SECTION 3: ER Diagrams
+        { section: "Section 3: ER Diagrams", q: "In an ER diagram, an entity is represented by:", o: ["Oval", "Rectangle", "Diamond", "Triangle"], a: 1 },
+        { q: "In an ER diagram, an attribute is represented by:", o: ["Oval", "Rectangle", "Diamond", "Circle"], a: 0 },
+        { q: "In an ER diagram, a relationship is represented by:", o: ["Oval", "Rectangle", "Diamond", "Square"], a: 2 },
+        { q: "A multi-valued attribute is shown as:", o: ["Single oval", "Double oval", "Dashed oval", "Rectangle"], a: 1 },
+        { q: "A derived attribute is shown as:", o: ["Single oval", "Double oval", "Dashed oval", "Rectangle"], a: 2 },
+        { q: "A key attribute is shown as:", o: ["Bold oval", "Underlined text in oval", "Double oval", "Dashed oval"], a: 1 },
+        { q: "Age derived from Date of Birth is what type of attribute?", o: ["Simple", "Composite", "Multi-valued", "Derived"], a: 3 },
+        { q: "Phone Number where a person can have multiple numbers is:", o: ["Simple attribute", "Composite attribute", "Multi-valued attribute", "Derived attribute"], a: 2 },
+        { q: "Name split into FirstName and LastName is:", o: ["Simple attribute", "Composite attribute", "Multi-valued attribute", "Derived attribute"], a: 1 },
+        { q: "A student enrolls in many courses suggests which cardinality?", o: ["1:1", "1:m", "m:1", "m:n"], a: 3 },
+        { q: "An employee works for one department (from employee perspective) is:", o: ["1:1", "m:1", "1:m", "m:n"], a: 1 },
+        { q: "An employee manages one department, and a department is managed by one employee is:", o: ["1:1", "1:m", "m:1", "m:n"], a: 0 },
+        { q: "Total participation in a relationship is shown by:", o: ["Single line", "Double line", "Dashed line", "No line"], a: 1 },
+        { q: "Partial participation in a relationship is shown by:", o: ["Single line", "Double line", "Dashed line", "Dotted line"], a: 0 },
+        { q: "Every employee MUST work for a department is:", o: ["Partial participation", "Total participation", "Optional participation", "No participation"], a: 1 },
+        { q: "Some employees manage departments is:", o: ["Partial participation", "Total participation", "Full participation", "Complete participation"], a: 0 },
+        { q: "A weak entity is shown as:", o: ["Single rectangle", "Double rectangle", "Dashed rectangle", "Circle"], a: 1 },
+        { q: "An entity that depends on another entity is called:", o: ["Strong entity", "Weak entity", "Super entity", "Sub entity"], a: 1 },
+        { q: "Dependent entity depending on Employee is an example of:", o: ["Strong entity", "Weak entity", "Independent entity", "Super entity"], a: 1 },
+        { q: "The degree of a relationship Employee works_for Department is:", o: ["Unary", "Binary", "Ternary", "Quaternary"], a: 1 },
+        { q: "A relationship involving three entities is called:", o: ["Unary", "Binary", "Ternary", "Triple"], a: 2 },
+        { q: "Employee supervises Employee is which degree?", o: ["Unary", "Binary", "Ternary", "Zero"], a: 0 },
+        { q: "Relationships can have:", o: ["Only entities", "Attributes too", "Only keys", "Nothing"], a: 1 },
+        { q: "In Student borrows Book with IssuedDate, IssuedDate is:", o: ["Entity attribute", "Relationship attribute", "Key attribute", "Derived attribute"], a: 1 },
+        { q: "Which is NOT a component of ER model?", o: ["Entity", "Attribute", "Relationship", "Function"], a: 3 },
+
+        // SECTION 4: ER TO Relational
+        { section: "Section 4: ER to Relational Schema", q: "A regular entity type becomes:", o: ["Nothing", "A table/relation", "An attribute", "A relationship"], a: 1 },
+        { q: "When converting ER to relational, composite attributes are:", o: ["Kept as is", "Removed completely", "Split into simple attributes", "Made into separate tables"], a: 2 },
+        { q: "When converting ER to relational, derived attributes are:", o: ["Included in the table", "Omitted from the table", "Made primary keys", "Made foreign keys"], a: 1 },
+        { q: "Multi-valued attributes require:", o: ["No special handling", "A separate table", "To be ignored", "To be primary keys"], a: 1 },
+        { q: "For a weak entity, the primary key includes:", o: ["Only its own partial key", "Only owner's primary key", "Owner's PK + weak entity's partial key", "Nothing"], a: 2 },
+        { q: "For a 1:1 relationship, the foreign key goes in:", o: ["A new table", "Either entity's table (preferably total participation side)", "Both tables", "Neither table"], a: 1 },
+        { q: "For a 1:m relationship, the foreign key goes in:", o: ["The '1' side", "The 'm' side", "A new table", "Both sides"], a: 1 },
+        { q: "For an m:n relationship, you must:", o: ["Delete the relationship", "Create a new table", "Put FK in one side", "Ignore it"], a: 1 },
+        { q: "In the new table for m:n relationship, the primary key is:", o: ["One foreign key", "A new generated key", "Both foreign keys combined (composite)", "No primary key"], a: 2 },
+        { q: "Employee (m) works_on (n) Project requires:", o: ["No changes", "FK in Employee", "FK in Project", "New table Emp_Proj"], a: 3 },
+        { q: "For multi-valued attribute 'Phone' in Employee, you create:", o: ["Multiple columns in Employee table", "New table EmpPhone(EmpID, Phone)", "Nothing", "Another entity"], a: 1 },
+        { q: "Ternary relationships (3 entities) require:", o: ["Three separate tables", "One new table with 3 foreign keys", "No tables", "Two tables"], a: 1 },
+        { q: "When 'Department HAS Employees' (1:m), DeptID goes:", o: ["In Department table", "In Employee table as FK", "In a new table", "Nowhere"], a: 1 },
+        { q: "The 7-step algorithm for ER to relational schema, Step 1 is:", o: ["Map relationships", "Map regular entities", "Map attributes", "Map keys"], a: 1 },
+        { q: "Relationship attributes in m:n relationships go in:", o: ["First entity table", "Second entity table", "The new linking table", "Are deleted"], a: 2 },
+        { q: "For 'Employee supervises Employee' (unary), you:", o: ["Create two tables", "Add SupervisorID as FK in Employee table", "Delete the relationship", "Create a separate Supervisor table"], a: 1 },
+        { q: "How many tables result from: 2 entities with 1:m relationship?", o: ["1 table", "2 tables", "3 tables", "4 tables"], a: 1 },
+        { q: "How many tables result from: 2 entities with m:n relationship?", o: ["1 table", "2 tables", "3 tables", "4 tables"], a: 2 },
+        { q: "If Student has multi-valued attribute 'Hobby', how many tables?", o: ["1 table", "2 tables", "3 tables", "No tables"], a: 1 },
+        { q: "In the new table for multi-valued 'Phone' of Employee, the PK is:", o: ["Phone only", "EmpID only", "EmpID + Phone", "No PK needed"], a: 2 },
+
+        // SECTION 5: SQL Commands
+        { section: "Section 5: SQL Commands", q: "Which command creates a new database?", o: ["CREATE DB", "NEW DATABASE", "CREATE DATABASE", "MAKE DATABASE"], a: 2 },
+        { q: "To create a table, use:", o: ["CREATE TABLE", "NEW TABLE", "MAKE TABLE", "ADD TABLE"], a: 0 },
+        { q: "Which is correct syntax?", o: ["CREATE TABLE Student (Name VARCHAR(50));", "CREATE TABLE Student [Name VARCHAR(50)];", "CREATE TABLE Student {Name VARCHAR(50)};", "CREATE TABLE Student <Name VARCHAR(50)>;"], a: 0 },
+        { q: "To specify primary key inline:", o: ["Name VARCHAR(50) PK", "Name VARCHAR(50) PRIMARY KEY", "Name VARCHAR(50) KEY", "Name VARCHAR(50) MAIN KEY"], a: 1 },
+        { q: "To specify foreign key:", o: ["FOREIGN KEY (field) REFERENCES table(field)", "FK field = table.field", "LINK field TO table.field", "CONNECT field WITH table.field"], a: 0 },
+        { q: "Which command adds data to a table?", o: ["ADD", "INSERT", "PUT", "APPEND"], a: 1 },
+        { q: "Correct INSERT syntax:", o: ["INSERT Student VALUES ('S001', 'John');", "INSERT INTO Student VALUES ('S001', 'John');", "INSERT TO Student VALUES ('S001', 'John');", "INSERT IN Student VALUES ('S001', 'John');"], a: 1 },
+        { q: "To view all data in a table:", o: ["VIEW * FROM Student;", "SHOW * FROM Student;", "SELECT * FROM Student;", "DISPLAY * FROM Student;"], a: 2 },
+        { q: "To view specific columns:", o: ["SELECT Name, Age IN Student;", "SELECT Name, Age FROM Student;", "SELECT Name, Age AT Student;", "SELECT Name, Age ON Student;"], a: 1 },
+        { q: "To view rows matching a condition:", o: ["SELECT * FROM Student IF Age > 20;", "SELECT * FROM Student WITH Age > 20;", "SELECT * FROM Student WHERE Age > 20;", "SELECT * FROM Student WHEN Age > 20;"], a: 2 },
+        { q: "To update data:", o: ["CHANGE Student SET Age = 21 WHERE ID = 'S001';", "UPDATE Student SET Age = 21 WHERE ID = 'S001';", "MODIFY Student SET Age = 21 WHERE ID = 'S001';", "ALTER Student SET Age = 21 WHERE ID = 'S001';"], a: 1 },
+        { q: "To delete specific rows:", o: ["REMOVE FROM Student WHERE ID = 'S001';", "DELETE FROM Student WHERE ID = 'S001';", "DROP FROM Student WHERE ID = 'S001';", "ERASE FROM Student WHERE ID = 'S001';"], a: 1 },
+        { q: "To delete ALL data but keep table structure:", o: ["DELETE Student;", "DROP Student;", "TRUNCATE TABLE Student;", "CLEAR TABLE Student;"], a: 2 },
+        { q: "To delete a table completely:", o: ["DELETE TABLE Student;", "REMOVE TABLE Student;", "DROP TABLE Student;", "DESTROY TABLE Student;"], a: 2 },
+        { q: "To add a column to existing table:", o: ["ALTER TABLE Student ADD Email VARCHAR(50);", "UPDATE TABLE Student ADD Email VARCHAR(50);", "MODIFY TABLE Student ADD Email VARCHAR(50);", "CHANGE TABLE Student ADD Email VARCHAR(50);"], a: 0 },
+        { q: "To remove a column:", o: ["ALTER TABLE Student REMOVE Email;", "ALTER TABLE Student DROP COLUMN Email;", "ALTER TABLE Student DELETE Email;", "ALTER TABLE Student ERASE Email;"], a: 1 },
+        { q: "To change column size:", o: ["ALTER TABLE Student CHANGE Email VARCHAR(100);", "ALTER TABLE Student MODIFY COLUMN Email VARCHAR(100);", "ALTER TABLE Student UPDATE Email VARCHAR(100);", "ALTER TABLE Student ALTER Email VARCHAR(100);"], a: 1 },
+        { q: "To sort results in ascending order:", o: ["SELECT * FROM Student SORT BY Name;", "SELECT * FROM Student ORDER BY Name;", "SELECT * FROM Student ARRANGE BY Name;", "SELECT * FROM Student GROUP BY Name;"], a: 1 },
+        { q: "To sort in descending order:", o: ["SELECT * FROM Student ORDER BY Name DESC;", "SELECT * FROM Student ORDER BY Name DOWN;", "SELECT * FROM Student ORDER BY Name REVERSE;", "SELECT * FROM Student ORDER BY Name DESCENDING;"], a: 0 },
+        { q: "SELECT * FROM Student LIMIT 5; does what?", o: ["Shows students with age limit 5", "Shows first 5 records", "Shows last 5 records", "Shows 5 columns"], a: 1 },
+        { q: "SELECT DISTINCT City FROM Student; shows:", o: ["All cities", "Only different/unique cities", "Duplicate cities", "City count"], a: 1 },
+        { q: "Which finds names starting with 'A'?", o: ["WHERE Name = 'A%'", "WHERE Name LIKE 'A%'", "WHERE Name STARTS 'A'", "WHERE Name BEGINS 'A'"], a: 1 },
+        { q: "Which finds names with exactly 4 characters?", o: ["WHERE Name LIKE '____'", "WHERE Name LIKE '%%%%'", "WHERE Name = 4", "WHERE LENGTH(Name) = 4"], a: 0 },
+        { q: "WHERE Age BETWEEN 18 AND 25 means:", o: ["Age = 18 or 25", "Age > 18 and < 25", "Age >= 18 and <= 25", "Age < 18 or > 25"], a: 2 },
+        { q: "WHERE City IN ('Colombo', 'Kandy') means:", o: ["City is between Colombo and Kandy", "City is Colombo or Kandy", "City contains Colombo or Kandy", "City is not Colombo or Kandy"], a: 1 },
+        { q: "WHERE Age > 20 AND City = 'Colombo' requires:", o: ["Either condition to be true", "Both conditions to be true", "Neither condition to be true", "Only first condition"], a: 1 },
+        { q: "WHERE Age > 20 OR City = 'Colombo' requires:", o: ["Both conditions true", "At least one condition true", "Neither condition true", "Exactly one condition true"], a: 1 },
+        { q: "To display table structure/description:", o: ["STRUCTURE Student;", "INFO Student;", "DESCRIBE Student;", "DETAILS Student;"], a: 2 },
+        { q: "To show all tables in current database:", o: ["LIST TABLES;", "SHOW TABLES;", "DISPLAY TABLES;", "VIEW TABLES;"], a: 1 },
+        { q: "What does NOT LIKE 'S%' mean?", o: ["Starts with S", "Doesn't start with S", "Ends with S", "Contains S"], a: 1 },
+
+        // SECTION 6: Relating Tables
+        { section: "Section 6: Relating Tables & Subqueries", q: "To join Student and Course on CourseID, what goes in the 'WHERE Student.CourseID = ?'?", o: ["CourseID", "Course.ID", "Course.CourseID", "Student.ID"], a: 2 },
+        { q: "A subquery is:", o: ["A query within another query", "A type of table", "A database", "An attribute"], a: 0 },
+        { q: "Subqueries are enclosed in:", o: ["Square brackets []", "Curly braces {}", "Parentheses ()", "Angle brackets <>"], a: 2 },
+        { q: "Which is a valid subquery syntax?", o: ["(SELECT * FROM Course)", "[SELECT CourseID FROM Course]", "(SELECT CourseID FROM Course WHERE Name='DB')", "{SELECT CourseID FROM Course}"], a: 2 },
+        { q: "To join Student(StudentID, CourseID) and Course(CourseID, CourseName):", o: ["WHERE StudentID = CourseID", "WHERE Student.CourseID = Course.CourseID", "WHERE Student.StudentID = Course.CourseID", "WHERE StudentID = CourseName"], a: 1 },
+        { q: "Multiple conditions in WHERE use:", o: ["AND / OR", "PLUS / MINUS", "WITH / WITHOUT", "IF / ELSE"], a: 0 },
+        { q: "To display students in course 'Database' using join:", o: ["WHERE Student.Name = 'Database'", "WHERE Course.CourseName = 'Database'", "WHERE Student.CourseID = 'Database'", "WHERE Name = 'Database'"], a: 1 },
+        { q: "In a subquery, the inner query:", o: ["Executes last", "Executes first", "Never executes", "Executes randomly"], a: 1 },
+        { q: "To get customer names for each order joining Order and Customer:", o: ["SELECT * FROM Order", "SELECT Name FROM Customer", "SELECT Order.OrderNo, Customer.Name FROM Order, Customer WHERE Order.CustomerID = Customer.CustomerID", "SELECT OrderNo, Name FROM Order"], a: 2 },
+        { q: "Subqueries can return:", o: ["Only one value", "Multiple values with IN", "No values", "Both A and B"], a: 3 },
+        { q: "Find books by authors from Sri Lanka:", o: ["SELECT Title FROM Book WHERE Country = 'Sri Lanka'", "SELECT Title FROM Book WHERE AuthorID IN (SELECT AuthorID FROM Author WHERE Country = 'Sri Lanka')", "SELECT * FROM Author WHERE Country = 'Sri Lanka'", "SELECT Book WHERE Country = 'Sri Lanka'"], a: 1 },
+        { q: "To relate 3 tables (A, B, C) where A links to B and B links to C:", o: ["WHERE A.key = B.key", "WHERE B.key = C.key", "WHERE A.key = B.key AND B.key = C.key", "WHERE A.key = C.key"], a: 2 },
+        { q: "The result of inner query is used in:", o: ["Another database", "Outer query's WHERE clause", "Creating tables", "Nowhere"], a: 1 },
+        { q: "When joining tables, if column names are same in both tables:", o: ["Use table.column notation", "Just use column name", "Cannot join", "Rename one column"], a: 0 },
+        { q: "Which finds students NOT in course 'C01'?", o: ["SELECT * FROM Student WHERE CourseID = 'C01'", "SELECT * FROM Student WHERE CourseID != 'C01'", "SELECT * FROM Student WHERE CourseID IN 'C01'", "SELECT * FROM Student NOT CourseID = 'C01'"], a: 1 },
+
+        // SECTION 7: Practical
+        { section: "Section 7: Practical Scenarios", q: "To backup a database, which approach is used?", o: ["Copy-paste the database", "Use mysqldump command", "Take a photo", "Print all tables"], a: 1 },
+        { q: "To restore a database from backup .sql file:", o: ["Double-click the file", "mysql -u user -p database < backup.sql", "Open in Notepad", "Email it"], a: 1 },
+        { q: "To rename table 'Student' to 'Learner':", o: ["RENAME Student TO Learner;", "ALTER TABLE Student RENAME TO Learner;", "CHANGE Student TO Learner;", "UPDATE Student TO Learner;"], a: 1 },
+        { q: "You accidentally deleted all data with DELETE. Can you undo?", o: ["Yes, always", "Maybe, if transaction not committed", "Never", "Only on Tuesdays"], a: 1 },
+        { q: "TRUNCATE vs DELETE, which is faster?", o: ["DELETE", "TRUNCATE", "Same speed", "Neither works"], a: 1 },
+        { q: "Can you TRUNCATE a table referenced by foreign key?", o: ["Yes, always", "No, will cause error", "Only if empty", "Only on weekends"], a: 1 },
+        { q: "To see the CREATE TABLE statement of existing table:", o: ["DESCRIBE Student;", "SHOW CREATE TABLE Student;", "VIEW CREATE Student;", "DISPLAY TABLE Student;"], a: 1 },
+        { q: "Which MySQL prompt means incomplete query?", o: ["mysql>", "->", "=>", "All queries complete automatically"], a: 1 },
+        { q: "To exit MySQL:", o: ["Close window", "exit; or quit; or \\q", "Press ESC", "Turn off computer"], a: 1 },
+        { q: "If you forget semicolon at end of command:", o: ["Error immediately", "Command executes anyway", "Prompt changes to ->", "Computer crashes"], a: 2 },
+        { q: "To cancel a command you're typing:", o: ["Press Enter", "Type cancel", "Type \\c", "Close MySQL"], a: 2 },
+        { q: "SQL keywords are:", o: ["Case-sensitive (MUST be uppercase)", "Case-insensitive (can be any case)", "Must be lowercase", "Must alternate case"], a: 1 },
+        { q: "Which is a reserved word (cannot be used as table name)?", o: ["Student", "Person", "SELECT", "School"], a: 2 },
+        { q: "To add a column after specific column:", o: ["ALTER TABLE Student ADD Email VARCHAR(50);", "ALTER TABLE Student ADD Email VARCHAR(50) AFTER Name;", "ALTER TABLE Student ADD Email VARCHAR(50) BEFORE Name;", "Cannot specify position"], a: 1 },
+        { q: "Default sort order in ORDER BY is:", o: ["Descending", "Ascending", "Random", "No order"], a: 1 },
+
+        // BONUS: Tricky
+        { section: "Bonus: Tricky Questions", q: "Which is TRUE?", o: ["Primary key can be NULL", "Foreign key can be NULL", "All keys must be numbers", "Tables must have foreign keys"], a: 1 },
+        { q: "How many m:n relationships need new tables?", o: ["None", "Some", "All of them", "Only if complex"], a: 2 },
+        { q: "A table with no foreign key:", o: ["Is invalid", "Is perfectly valid", "Must be deleted", "Cannot store data"], a: 1 },
+        { q: "Can one table have multiple foreign keys?", o: ["Never", "Only two maximum", "Yes, unlimited", "Only if small table"], a: 2 },
+        { q: "SELECT * FROM Student WHERE Age = NULL finds:", o: ["Students with no age entered", "Students with age 0", "Nothing (NULL requires IS NULL)", "All students"], a: 2 },
+        { q: "Correct way to find NULL values:", o: ["WHERE Age = NULL", "WHERE Age IS NULL", "WHERE Age == NULL", "WHERE Age EQUALS NULL"], a: 1 },
+        { q: "Can a foreign key reference a non-primary key?", o: ["Never", "Yes, but must be unique", "Only in MySQL", "Only numbers"], a: 1 },
+        { q: "What happens if you DROP a table referenced by foreign key?", o: ["Works fine", "Error (cannot drop referenced table)", "Drops both tables", "Removes only data"], a: 1 },
+        { q: "SELECT Name FROM Student WHERE Name LIKE '%' returns:", o: ["Nothing", "Names with %", "All names", "Error"], a: 2 },
+        { q: "In composite key (A, B), can A alone be NULL?", o: ["Yes", "No, composite keys cannot have NULL in any part", "Only if B is not NULL", "Only on weekends"], a: 1 },
+
+        // FINAL MEGA CHALLENGE
+        { section: "Final Mega Challenge", q: "Student(StudentID, Name, DeptID), Department(DeptID, DeptName). Which is CORRECT?", o: ["StudentID is FK in Student", "DeptID is FK in Student", "DeptName is FK in Student", "Name is FK in Department"], a: 1 },
+        { q: "For 'Authors write Books' (m:n), what's the best linking table?", o: ["AuthorBook(AuthorID, BookID)", "Writing(AuthorID, BookID, Date)", "Either depending on requirements", "No linking table needed"], a: 2 },
+        { q: "Find students who scored higher than 'S001':", o: ["SELECT * FROM Student WHERE Score > 'S001'", "SELECT * FROM Student WHERE Score > (SELECT Score FROM Student WHERE StudentID='S001')", "SELECT * FROM Student WHERE StudentID > 'S001'", "Cannot be done"], a: 1 },
+        { q: "UPDATE Student SET Age = Age + 1; (without WHERE) does what?", o: ["Error", "Updates first row only", "Updates ALL rows", "Deletes all data"], a: 2 },
+        { q: "Best practice for foreign key naming:", o: ["Random letters", "Same name as referenced primary key", "Always 'FK1', 'FK2'", "Doesn't matter"], a: 1 }
+    ];
+
+    let answered = 0;
+    let score = 0;
+
+    function init() {
+        const container = document.getElementById('quiz-container');
+        
+        questions.forEach((q, idx) => {
+            if (q.section) {
+                const sec = document.createElement('div');
+                sec.className = 'section-header';
+                sec.innerText = q.section;
+                container.appendChild(sec);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.id = `q-${idx}`;
+
+            const optionsHtml = q.o.map((opt, oIdx) => `
+                <li class="option-item">
+                    <label class="option-label" data-q="${idx}" data-o="${oIdx}">
+                        <input type="radio" name="radio-${idx}" value="${oIdx}">
+                        <span>${String.fromCharCode(65 + oIdx)}) ${opt}</span>
+                    </label>
+                </li>
+            `).join('');
+
+            card.innerHTML = `
+                <small class="question-meta">Question ${idx + 1}</small>
+                <span class="question-text">${q.q}</span>
+                <ul class="options-grid">${optionsHtml}</ul>
+                <div id="feedback-${idx}" class="feedback-area"></div>
+            `;
+
+            container.appendChild(card);
+        });
+
+        // Event listeners
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.addEventListener('click', function(e) {
+                if (e.target.tagName === 'INPUT') return;
+                const qIdx = parseInt(this.dataset.q);
+                const oIdx = parseInt(this.dataset.o);
+                processAnswer(qIdx, oIdx);
+            });
+
+            const radio = label.querySelector('input');
+            radio.addEventListener('change', () => {
+                processAnswer(parseInt(label.dataset.q), parseInt(label.dataset.o));
+            });
+        });
+    }
+
+    function processAnswer(qIdx, selectedIdx) {
+        const card = document.getElementById(`q-${qIdx}`);
+        if (card.classList.contains('answered')) return;
+
+        const question = questions[qIdx];
+        const feedback = document.getElementById(`feedback-${qIdx}`);
+        const labels = card.querySelectorAll('.option-label');
+
+        card.classList.add('answered');
+        answered++;
+        
+        const isCorrect = selectedIdx === question.a;
+        if (isCorrect) score++;
+
+        labels.forEach((label, lIdx) => {
+            label.classList.add('disabled');
+            label.querySelector('input').disabled = true;
+
+            if (lIdx === question.a) {
+                label.classList.add('correct');
+            } else if (lIdx === selectedIdx) {
+                label.classList.add('wrong');
+            }
+        });
+
+        if (isCorrect) {
+            feedback.innerText = "Correct! ✓";
+            feedback.className = "feedback-area correct";
+        } else {
+            feedback.innerText = `Incorrect. The correct answer is ${String.fromCharCode(65 + question.a)}.`;
+            feedback.className = "feedback-area wrong";
+        }
+
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('answered-count').innerText = answered;
+        document.getElementById('score-val').innerText = score;
+        const progress = (answered / questions.length) * 100;
+        document.getElementById('bar-inner').style.width = `${progress}%`;
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
